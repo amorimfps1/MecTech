@@ -19,6 +19,8 @@ Abra [MecTech](http://127.0.0.1:8000) e entre como `demo.admin` com a senha defi
 
 O comando `seed_demo` cria clientes, ordens, serviços, peças, estoque e pagamentos fictícios. As contas `demo.recepcao` e `demo.mecanico` podem ser habilitadas com `changepassword`. A variável opcional `MECTECH_DEMO_PASSWORD` configura senha para contas criadas naquela execução. Use `createsuperuser` para uma conta que consiga administrar as contas e grupos na tela Configurações.
 
+Você pode executar `seed_demo` novamente em uma base já carregada. A carga acrescenta 16 ordens de apresentação e preserva os registros existentes. Em uma base nova, são 23 ordens ao todo, com histórico nos seis meses até o mês da primeira carga. Para mostrar atendimentos recorrentes, pesquise pela placa `DMO1A21`. Use `DMO3C43` para apresentar um orçamento em aprovação, `DMO5E65` para mostrar um pagamento parcial e `DMO6F76` para localizar um cancelamento com estorno.
+
 ## Apresentar
 
 1. Abra o painel para conferir ordens, faturamento, reposição e eventos recentes.

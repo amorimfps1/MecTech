@@ -10,6 +10,7 @@ from django.core.exceptions import ValidationError
 from django.core.management import call_command
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone
 
 from apps.cadastros.models import (
     CategoriaPeca,
@@ -431,11 +432,31 @@ class SeedDemoTests(TestCase):
             }
 
         call_command("seed_demo", stdout=StringIO())
-        self.assertTrue(OrdemServico.objects.filter(status=Status.ENTREGUE).exists())
+        self.assertEqual(
+            set(OrdemServico.objects.values_list("status", flat=True)), set(Status.values)
+        )
+        self.assertEqual(
+            len(
+                {
+                    (data.year, data.month)
+                    for data in map(
+                        timezone.localtime, Pagamento.objects.values_list("recebido_em", flat=True)
+                    )
+                }
+            ),
+            6,
+        )
         self.assertTrue(
             MovimentacaoEstoque.objects.filter(tipo=MovimentacaoEstoque.Tipo.CONSUMO).exists()
         )
-        self.assertTrue(Pagamento.objects.exists())
+        self.assertTrue(
+            MovimentacaoEstoque.objects.filter(tipo=MovimentacaoEstoque.Tipo.ESTORNO).exists()
+        )
+        veiculo = Veiculo.objects.get(placa="DMO1A21")
+        self.assertEqual(OrdemServico.objects.filter(veiculo=veiculo).count(), 6)
+        Cliente.objects.filter(email="apresentacao1@example.test").update(
+            observacoes="Alteração feita durante o ensaio."
+        )
         primeira_execucao = estado()
 
         call_command("seed_demo", stdout=StringIO())
