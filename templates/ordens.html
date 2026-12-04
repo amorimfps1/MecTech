@@ -1,0 +1,37 @@
+﻿{% extends 'base.html' %}
+{% block title %}{{ titulo }} | MecTech{% endblock %}
+{% block breadcrumbs %}{{ titulo }}{% endblock %}
+{% block content %}
+<header class="page-heading"><h1>{{ titulo }}</h1>{% if pode_cadastrar %}<a class="button button--primary" href="{% url 'nova_ordem' %}">Nova ordem</a>{% endif %}</header>
+<div class="toolbar">
+  <nav class="actions" aria-label="Visualização das ordens">
+    <a class="button{% if not kanban %} button--primary{% endif %}" href="{{ request.path }}{% querystring request.GET kanban=None %}"{% if not kanban %} aria-current="true"{% endif %}>Tabela</a>
+    <a class="button{% if kanban %} button--primary{% endif %}" href="{{ request.path }}{% querystring request.GET kanban=1 %}"{% if kanban %} aria-current="true"{% endif %}>Kanban</a>
+  </nav>
+</div>
+<form method="get" class="filter-grid panel panel-body">
+  {% if request.GET.orcamentos == '1' %}<input type="hidden" name="orcamentos" value="1">{% endif %}
+  {% if kanban %}<input type="hidden" name="kanban" value="1">{% endif %}
+  {% include 'partials/campos.html' with form=filtro %}
+  <button class="button" type="submit">Filtrar</button>
+</form>
+{% if kanban %}
+<div class="board" tabindex="0" role="region" aria-label="Kanban de ordens">
+  {% for coluna in colunas %}
+  <section class="lane">
+    <h2>{{ coluna.titulo }}</h2>
+    {% for registro in coluna.ordens %}
+    <article class="panel panel-body">
+      <h3><a href="{% url 'ordem' pk=registro.id %}">Ordem #{{ registro.id }}</a></h3>
+      <p>{{ registro.veiculo }}</p>
+      <span class="secondary-line">{{ registro.cliente }}</span>
+      <span class="secondary-line">R$ {{ registro.total|floatformat:2 }}</span>
+    </article>
+    {% empty %}<p class="secondary-line">Nenhuma ordem nesta etapa.</p>{% endfor %}
+  </section>
+  {% empty %}<p>Nenhuma etapa disponível.</p>{% endfor %}
+</div>
+{% else %}
+{% include 'partials/tabela_ordens.html' with registros=ordens %}
+{% endif %}
+{% endblock %}

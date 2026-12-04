@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}{{ titulo }} | MecTech{% endblock %}
+{% block breadcrumbs %}{{ titulo }}{% endblock %}
+{% block content %}
+<header class="page-heading"><h1>{{ titulo }}</h1>{% if pode_estoque %}<a class="button" href="{% url 'criar' modulo='pecas' %}">Cadastrar peça</a>{% endif %}</header>
+<section class="stack" aria-labelledby="inventario">
+  <h2 id="inventario">Inventário</h2>
+  {% include 'partials/pesquisa.html' %}
+  <div class="panel table-scroll" tabindex="0" role="region" aria-label="Inventário de peças">
+  <table>
+    <thead><tr><th scope="col">Peça</th><th scope="col">SKU</th><th scope="col">Disponível</th><th scope="col">Mínimo</th><th scope="col">Situação</th></tr></thead>
+    <tbody>
+      {% for peca in pecas %}
+      <tr>
+        <th scope="row"><a href="{% url 'detalhe' modulo='pecas' pk=peca.pk %}">{{ peca.nome }}</a></th>
+        <td>{{ peca.sku }}</td><td class="numeric">{{ peca.quantidade }}</td><td class="numeric">{{ peca.estoque_minimo }}</td>
+        <td>{% if peca.quantidade < peca.estoque_minimo %}<span class="badge badge--warning">Reposição necessária</span>{% else %}<span class="badge">Estoque suficiente</span>{% endif %}</td>
+      </tr>
+      {% empty %}<tr><td colspan="5">Nenhuma peça encontrada.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+  {% include 'partials/paginacao.html' %}
+</section>
+<div class="split">
+  <section class="panel">
+    <h2 class="panel-heading">Movimentações</h2>
+    <ol class="record-list">{% for movimento in movimentos %}<li>
+      {% if movimento.peca %}
+      <strong>{{ movimento.peca }} · {{ movimento.get_tipo_display }}</strong>
+      <span>Variação {{ movimento.variacao }} · saldo {{ movimento.saldo_apos }}</span>
+      <span>{{ movimento.criado_em|date:"d/m/Y H:i" }}{% if movimento.usuario %} · {{ movimento.usuario }}{% endif %}</span>
+      {% if movimento.motivo %}<span>{{ movimento.motivo }}</span>{% endif %}
+      {% else %}{{ movimento }}{% endif %}
+    </li>{% empty %}<li>Nenhuma movimentação registrada.</li>{% endfor %}</ol>
+  </section>
+  {% if form %}
+  <section class="panel">
+    <h2 class="panel-heading">Registrar movimentação</h2>
+    <form method="post" class="panel-body form-stack">
+      {% csrf_token %}
+      {% include 'partials/campos.html' %}
+      <button class="button button--primary" type="submit">Registrar movimentação</button>
+    </form>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+﻿{% extends 'base.html' %}
+{% block title %}{{ titulo }} | MecTech{% endblock %}
+{% block breadcrumbs %}<ol><li><a href="{{ voltar }}">Voltar</a></li><li aria-current="page">{{ titulo }}</li></ol>{% endblock %}
+{% block content %}
+<header class="page-heading"><h1>{{ titulo }}</h1></header>
+<form method="post" class="panel panel-body form-stack form-narrow"{% if form.is_multipart %} enctype="multipart/form-data"{% endif %}>
+  {% csrf_token %}
+  {% include 'partials/campos.html' %}
+  <div class="actions">
+    <button class="button button--primary" type="submit">Salvar</button>
+    <a class="button" href="{{ voltar }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

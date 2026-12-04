@@ -1,0 +1,15 @@
+﻿{% if graficos %}
+{{ graficos|json_script:"dados-graficos" }}
+<div class="chart-grid">
+  <section class="panel" data-chart="receitas">
+    <h2 class="panel-heading" id="titulo-receitas">Faturamento</h2>
+    <div class="panel-body"><div class="chart-area" hidden><canvas aria-hidden="true"></canvas></div><p data-chart-empty>Dados do gráfico indisponíveis.</p><details data-chart-data hidden><summary>Dados do faturamento</summary></details></div>
+  </section>
+  {% if graficos.status %}
+  <section class="panel" data-chart="contagens">
+    <h2 class="panel-heading" id="titulo-contagens">Ordens por status</h2>
+    <div class="panel-body"><div class="chart-area" hidden><canvas aria-hidden="true"></canvas></div><p data-chart-empty>Dados do gráfico indisponíveis.</p><details data-chart-data hidden><summary>Dados das ordens por status</summary></details></div>
+  </section>
+  {% endif %}
+</div>
+{% endif %}

@@ -1,0 +1,15 @@
+﻿<section class="panel print-section">
+  <h2 class="panel-heading">Dados da ordem</h2>
+  <dl class="key-values panel-body">
+    <div><dt>Cliente</dt><dd>{{ ordem.cliente }}</dd></div>
+    <div><dt>Veículo</dt><dd>{{ ordem.veiculo }}</dd></div>
+    <div><dt>Mecânico</dt><dd>{{ ordem.mecanico|default_if_none:"—" }}</dd></div>
+    <div><dt>Abertura</dt><dd>{{ ordem.aberto_em|date:"d/m/Y H:i" }}</dd></div>
+    <div><dt>Status</dt><dd><span class="badge">{{ ordem.get_status_display }}</span></dd></div>
+    {% if ordem.previsao_entrega %}<div><dt>Previsão de entrega</dt><dd>{{ ordem.previsao_entrega|date:"d/m/Y" }}</dd></div>{% endif %}
+    {% if ordem.quilometragem != None and ordem.quilometragem != '' %}<div><dt>Quilometragem de entrada</dt><dd>{{ ordem.quilometragem }} km</dd></div>{% endif %}
+    {% if ordem.reclamacao %}<div><dt>Reclamação</dt><dd class="multiline">{{ ordem.reclamacao }}</dd></div>{% endif %}
+    {% if ordem.diagnostico %}<div><dt>Diagnóstico</dt><dd class="multiline">{{ ordem.diagnostico }}</dd></div>{% endif %}
+    {% if ordem.observacoes %}<div><dt>Observações</dt><dd class="multiline">{{ ordem.observacoes }}</dd></div>{% endif %}
+  </dl>
+</section>

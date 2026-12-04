@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}{{ titulo }} | MecTech{% endblock %}
+{% block breadcrumbs %}<ol><li><a href="{% url 'ordens' %}">Ordens de serviço</a></li><li aria-current="page">{{ titulo }}</li></ol>{% endblock %}
+{% block content %}
+<header class="page-heading"><h1>{{ titulo }}</h1>{% if pode_cadastrar %}<a class="button" href="{% url 'imprimir' pk=ordem.id %}">Imprimir orçamento</a>{% endif %}</header>
+{% include 'partials/dados_ordem.html' %}
+{% if acoes %}
+<section class="panel panel-body actions" aria-label="Ações da ordem">
+  {% for acao in acoes %}
+  <form method="post" action="{% url 'acao_ordem' pk=ordem.id acao=acao.slug %}"{% if 'cancel' in acao.slug %} data-confirm="Cancelar esta ordem de serviço?"{% endif %}>
+    {% csrf_token %}
+    {% if acao.slug == 'aprovada' %}<input type="hidden" name="versao" value="{{ ordem.versao }}">{% endif %}
+    <button type="submit" class="button{% if 'cancel' in acao.slug %} button--danger{% endif %}">{{ acao.rotulo }}</button>
+  </form>
+  {% endfor %}
+</section>
+{% endif %}
+{% include 'partials/itens_ordem.html' with categoria="Serviços" itens=itens_servico remover="remover-servico" permitir_remocao=pode_editar_itens mostrar_realizacao=True permitir_realizacao=pode_registrar_servico %}
+{% include 'partials/itens_ordem.html' with categoria="Peças" itens=itens_peca remover="remover-peca" permitir_remocao=pode_editar_itens %}
+{% include 'partials/totais_ordem.html' %}
+{% for operacao in formularios %}
+<section class="panel form-narrow">
+  <h2 class="panel-heading">{{ operacao.titulo }}</h2>
+  <form method="post" class="panel-body form-stack" action="{% url 'acao_ordem' pk=ordem.id acao=operacao.slug %}"{% if operacao.form.is_multipart %} enctype="multipart/form-data"{% endif %}>
+    {% csrf_token %}
+    {% if operacao.slug == 'servico' or operacao.slug == 'peca' or operacao.slug == 'desconto' %}<input type="hidden" name="versao_edicao" value="{{ ordem.versao }}">{% endif %}
+    {% include 'partials/campos.html' with form=operacao.form %}
+    <div><button class="button button--primary" type="submit">{{ operacao.titulo }}</button></div>
+  </form>
+</section>
+{% endfor %}
+<div class="split">
+  <section class="panel">
+    <h2 class="panel-heading">Histórico da ordem</h2>
+    <ol class="record-list">{% for evento in eventos %}<li>
+      {% if evento.descricao %}
+      <strong>{{ evento.descricao }}</strong>
+      <span>{{ evento.criado_em|date:"d/m/Y H:i" }}{% if evento.usuario %} · {{ evento.usuario }}{% endif %}</span>
+      {% else %}{{ evento }}{% endif %}
+    </li>{% empty %}<li>Nenhum evento registrado.</li>{% endfor %}</ol>
+  </section>
+  <section class="panel">
+    <h2 class="panel-heading">Pagamentos</h2>
+    {% include 'partials/pagamentos.html' %}
+  </section>
+</div>
+{% endblock %}

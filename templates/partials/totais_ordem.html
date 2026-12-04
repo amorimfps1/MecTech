@@ -1,0 +1,11 @@
+﻿<section class="panel print-section">
+  <h2 class="panel-heading">Resumo financeiro</h2>
+  <dl class="totals panel-body">
+    {% if ordem.mao_de_obra != None and ordem.mao_de_obra != '' %}<div><dt>Mão de obra</dt><dd>R$ {{ ordem.mao_de_obra|floatformat:2 }}</dd></div>{% endif %}
+    {% if ordem.valor_pecas != None and ordem.valor_pecas != '' %}<div><dt>Peças</dt><dd>R$ {{ ordem.valor_pecas|floatformat:2 }}</dd></div>{% endif %}
+    {% if ordem.desconto != None and ordem.desconto != '' %}<div><dt>Desconto</dt><dd>R$ {{ ordem.desconto|floatformat:2 }}</dd></div>{% endif %}
+    <div><dt>Total</dt><dd>R$ {{ ordem.total|floatformat:2 }}</dd></div>
+    <div><dt>Pago</dt><dd>R$ {{ pago|floatformat:2 }}</dd></div>
+    <div><dt>Saldo</dt><dd>R$ {{ saldo|floatformat:2 }}</dd></div>
+  </dl>
+</section>

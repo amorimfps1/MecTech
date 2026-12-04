@@ -1,0 +1,22 @@
+﻿{% extends 'base.html' %}
+{% block title %}Entrar | MecTech{% endblock %}
+{% block layout %}
+<main class="login" id="conteudo" tabindex="-1">
+  <section class="login-identity" aria-label="MecTech">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><span>MecTech</span></div>
+    <p>Gestão de oficinas mecânicas</p>
+  </section>
+  <section class="login-content" aria-labelledby="login-title">
+    <div class="login-form">
+      <h1 id="login-title">Entrar no MecTech</h1>
+      {% include 'partials/mensagens.html' %}
+      <form method="post" class="form-stack">
+        {% csrf_token %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        {% include 'partials/campos.html' %}
+        <button class="button button--primary" type="submit">Entrar</button>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}

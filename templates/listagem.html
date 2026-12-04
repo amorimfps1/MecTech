@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}{{ titulo }} | MecTech{% endblock %}
+{% block breadcrumbs %}{{ titulo }}{% endblock %}
+{% block content %}
+<header class="page-heading"><h1>{{ titulo }}</h1>{% if pode_editar %}<a class="button button--primary" href="{% url 'criar' modulo=modulo %}">Novo cadastro</a>{% endif %}</header>
+{% include 'partials/pesquisa.html' %}
+<div class="panel table-scroll" tabindex="0" role="region" aria-label="{{ titulo }}">
+  <table>
+    <thead><tr>{% for cabecalho in cabecalhos %}<th scope="col">{{ cabecalho }}</th>{% endfor %}<th scope="col">Ações</th></tr></thead>
+    <tbody>
+      {% for linha in linhas %}
+      <tr>
+        {% for celula in linha.celulas %}<td>{{ celula }}</td>{% endfor %}
+        <td><div class="actions">
+          <a href="{% url 'detalhe' modulo=modulo pk=linha.pk %}">Detalhes</a>
+          {% if pode_editar %}<a href="{% url 'editar' modulo=modulo pk=linha.pk %}">Editar</a>{% endif %}
+        </div></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if not linhas %}<p class="panel-body">{% if q %}Nenhum registro encontrado para “{{ q }}”.{% else %}Nenhum registro cadastrado.{% endif %}</p>{% endif %}
+</div>
+{% include 'partials/paginacao.html' %}
+{% endblock %}

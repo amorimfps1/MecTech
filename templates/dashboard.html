@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}{{ titulo }} | MecTech{% endblock %}
+{% block breadcrumbs %}{{ titulo }}{% endblock %}
+{% block content %}
+<header class="page-heading"><h1>{{ titulo }}</h1>{% if pode_cadastrar %}<a class="button button--primary" href="{% url 'nova_ordem' %}">Nova ordem</a>{% endif %}</header>
+{% include 'partials/indicadores.html' %}
+{% include 'partials/graficos.html' %}
+<div class="split">
+  <section class="stack">
+    <header class="toolbar"><h2>Ordens recentes</h2><a href="{% url 'ordens' %}">Ver todas</a></header>
+    {% include 'partials/tabela_ordens.html' with registros=recentes %}
+  </section>
+  {% if pode_estoque %}
+  <section class="panel">
+    <header class="panel-heading toolbar"><h2>Reposição de estoque</h2><a href="{% url 'estoque' %}">Abrir estoque</a></header>
+    <ul class="record-list">
+      {% for peca in alertas %}
+      <li><strong>{{ peca.nome }}</strong><span>{{ peca.quantidade }} em estoque · mínimo {{ peca.estoque_minimo }}</span></li>
+      {% empty %}<li>Nenhum alerta de reposição.</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</div>
+<section class="panel">
+  <h2 class="panel-heading">Atividade recente</h2>
+  <ul class="record-list">
+    {% for evento in atividades %}
+    <li><a href="{% url 'ordem' evento.ordem_id %}">{{ evento.ordem }}</a><span>{{ evento.descricao }} · {{ evento.criado_em|date:"d/m H:i" }}</span></li>
+    {% empty %}<li>Nenhum evento registrado.</li>{% endfor %}
+  </ul>
+</section>
+{% endblock %}
+{% block scripts %}
+{% load static %}
+{% if graficos %}<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>{% endif %}
+<script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script defer src="{% static 'js/indicadores.js' %}"></script>
+{% endblock %}

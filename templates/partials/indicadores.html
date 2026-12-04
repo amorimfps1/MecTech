@@ -1,0 +1,8 @@
+﻿<dl class="metric-grid" aria-label="Indicadores">
+  {% for indicador in indicadores %}
+  <div class="metric">
+    {% if indicador.icone %}<span class="metric-icon" data-lucide="{{ indicador.icone }}" aria-hidden="true"></span>{% endif %}
+    <dt>{{ indicador.rotulo }}</dt><dd>{{ indicador.valor }}</dd>
+  </div>
+  {% empty %}<div class="metric"><dt>Indicadores indisponíveis</dt><dd>—</dd></div>{% endfor %}
+</dl>

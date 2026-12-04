@@ -1,0 +1,78 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MecTech{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/mectech.css' %}">
+  <script defer src="{% static 'js/mectech.js' %}"></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  {% block layout %}
+  {% with rota=request.resolver_match.url_name %}
+  <div class="app-shell">
+    <aside class="sidebar" id="menu-lateral">
+      <a class="brand" href="{% url 'dashboard' %}">
+        <span class="brand-mark" aria-hidden="true">M</span><span>MecTech</span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Menu principal">
+        <a href="{% url 'dashboard' %}"{% if rota == 'dashboard' %} aria-current="page"{% endif %}>Visão geral</a>
+        <div class="nav-group">
+          <p>Operações</p>
+          <a href="{% url 'ordens' %}"{% if rota == 'ordens' and request.GET.orcamentos != '1' or rota == 'ordem' or rota == 'nova_ordem' %} aria-current="true"{% endif %}>Ordens de serviço</a>
+          <a href="{% url 'ordens' %}?orcamentos=1"{% if rota == 'ordens' and request.GET.orcamentos == '1' %} aria-current="page"{% endif %}>Orçamentos</a>
+        </div>
+        {% if pode_cadastrar %}
+        <div class="nav-group">
+          <p>Cadastros</p>
+          <a href="{% url 'listagem' modulo='clientes' %}"{% if modulo == 'clientes' %} aria-current="true"{% endif %}>Clientes</a>
+          <a href="{% url 'listagem' modulo='veiculos' %}"{% if modulo == 'veiculos' %} aria-current="true"{% endif %}>Veículos</a>
+          <a href="{% url 'listagem' modulo='funcionarios' %}"{% if modulo == 'funcionarios' %} aria-current="true"{% endif %}>Funcionários</a>
+          <a href="{% url 'listagem' modulo='servicos' %}"{% if modulo == 'servicos' %} aria-current="true"{% endif %}>Serviços</a>
+          <a href="{% url 'listagem' modulo='pecas' %}"{% if modulo == 'pecas' %} aria-current="true"{% endif %}>Peças</a>
+          <a href="{% url 'listagem' modulo='categorias-servicos' %}"{% if modulo == 'categorias-servicos' %} aria-current="true"{% endif %}>Categorias de serviços</a>
+          {% if pode_estoque %}<a href="{% url 'listagem' modulo='categorias-pecas' %}"{% if modulo == 'categorias-pecas' %} aria-current="true"{% endif %}>Categorias de peças</a>{% endif %}
+        </div>
+        {% endif %}
+        {% if pode_estoque or pode_financeiro or pode_configurar %}
+        <div class="nav-group">
+          <p>Gestão</p>
+          {% if pode_estoque %}<a href="{% url 'estoque' %}"{% if rota == 'estoque' %} aria-current="page"{% endif %}>Estoque</a>{% endif %}
+          {% if pode_financeiro %}<a href="{% url 'financeiro' %}"{% if rota == 'financeiro' %} aria-current="page"{% endif %}>Financeiro</a>{% endif %}
+          {% if pode_configurar %}<a href="{% url 'admin:index' %}">Configurações</a>{% endif %}
+        </div>
+        {% endif %}
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-context">
+          <button class="button button--quiet menu-toggle" type="button" aria-controls="menu-lateral" aria-expanded="true" hidden>Menu</button>
+          <nav class="breadcrumbs" aria-label="Caminho de navegação">
+            {% block breadcrumbs %}<span aria-current="page">Visão geral</span>{% endblock %}
+          </nav>
+        </div>
+        {% if user.is_authenticated %}
+        <div class="account">
+          <span>{{ user.get_full_name|default:user.get_username }}</span>
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="button button--quiet" type="submit">Sair</button>
+          </form>
+        </div>
+        {% endif %}
+      </header>
+      <main class="page" id="conteudo" tabindex="-1">
+        {% include 'partials/mensagens.html' %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+  {% endwith %}
+  {% endblock %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

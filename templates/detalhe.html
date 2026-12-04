@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ titulo }} | MecTech{% endblock %}
+{% block breadcrumbs %}<ol><li><a href="{% url 'listagem' modulo=modulo %}">Cadastros</a></li><li aria-current="page">{{ titulo }}</li></ol>{% endblock %}
+{% block content %}
+<header class="page-heading"><h1>{{ titulo }}</h1>{% if pode_editar %}<a class="button button--primary" href="{% url 'editar' modulo=modulo pk=objeto.pk %}">Editar cadastro</a>{% endif %}</header>
+<section class="panel">
+  <h2 class="panel-heading">Dados do cadastro</h2>
+  <dl class="key-values panel-body">
+    {% for rotulo, valor in campos %}<div><dt>{{ rotulo }}</dt><dd>{{ valor|default_if_none:"—" }}</dd></div>{% empty %}<div><dt>Registro</dt><dd>{{ objeto }}</dd></div>{% endfor %}
+  </dl>
+</section>
+{% for grupo in relacionados %}
+<section class="panel">
+  <h2 class="panel-heading">{{ grupo.titulo }}</h2>
+  <ul class="record-list">
+    {% for linha in grupo.linhas %}
+    <li>{% if linha.url %}<a href="{{ linha.url }}">{{ linha.texto }}</a>{% else %}<strong>{{ linha.texto }}</strong>{% endif %}{% if linha.complemento %}<span>{{ linha.complemento }}</span>{% endif %}</li>
+    {% empty %}<li>Nenhum registro relacionado.</li>{% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% endblock %}

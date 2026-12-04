@@ -1,0 +1,5 @@
+﻿<form method="get" role="search" class="filter-grid">
+  <div class="form-field"><label for="busca">Pesquisar</label><input id="busca" type="search" name="q" value="{{ q|default:'' }}"></div>
+  <button class="button" type="submit">Buscar</button>
+  {% if q %}<a class="button button--quiet" href="{{ request.path }}">Limpar busca</a>{% endif %}
+</form>

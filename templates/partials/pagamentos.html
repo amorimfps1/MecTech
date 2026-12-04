@@ -1,0 +1,9 @@
+<ul class="record-list">
+  {% for pagamento in pagamentos %}
+  <li>
+    <strong>{% if pagamento.valor != None and pagamento.valor != '' %}R$ {{ pagamento.valor|floatformat:2 }}{% else %}{{ pagamento }}{% endif %}</strong>
+    {% if pagamento.get_forma_display or pagamento.recebido_em %}<span>{{ pagamento.get_forma_display }}{% if pagamento.recebido_em %} · {{ pagamento.recebido_em|date:"d/m/Y H:i" }}{% endif %}</span>{% endif %}
+    {% if pagamento.ordem_id %}{% if pode_cadastrar %}<a href="{% url 'ordem' pk=pagamento.ordem_id %}">{{ pagamento.ordem }}</a>{% else %}<span>{{ pagamento.ordem }}</span>{% endif %}{% endif %}
+  </li>
+  {% empty %}<li>Nenhum pagamento registrado.</li>{% endfor %}
+</ul>

@@ -1,0 +1,7 @@
+﻿{% if messages %}
+<div class="messages">
+  {% for message in messages %}
+  <div class="notice {{ message.tags }}" {% if message.level >= 40 %}role="alert"{% else %}role="status"{% endif %}>{{ message }}</div>
+  {% endfor %}
+</div>
+{% endif %}

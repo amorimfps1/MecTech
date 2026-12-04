@@ -1,0 +1,17 @@
+﻿<div class="panel table-scroll" tabindex="0" role="region" aria-label="Ordens de serviço">
+  <table>
+    <thead><tr><th scope="col">Ordem</th><th scope="col">Cliente / veículo</th><th scope="col">Mecânico</th><th scope="col">Abertura</th><th scope="col">Status</th><th scope="col">Total</th></tr></thead>
+    <tbody>
+      {% for registro in registros %}
+      <tr>
+        <th scope="row"><a href="{% url 'ordem' pk=registro.id %}">#{{ registro.id }}</a></th>
+        <td><strong>{{ registro.cliente }}</strong><span class="secondary-line">{{ registro.veiculo }}</span></td>
+        <td>{{ registro.mecanico|default_if_none:"—" }}</td>
+        <td>{{ registro.aberto_em|date:"d/m/Y" }}</td>
+        <td><span class="badge">{{ registro.get_status_display }}</span></td>
+        <td class="numeric">R$ {{ registro.total|floatformat:2 }}</td>
+      </tr>
+      {% empty %}<tr><td colspan="6">Nenhuma ordem encontrada.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>

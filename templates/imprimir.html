@@ -1,0 +1,15 @@
+﻿{% extends 'base.html' %}
+{% block title %}{{ titulo }} | MecTech{% endblock %}
+{% block layout %}
+<main class="page document" id="conteudo" tabindex="-1">
+  <div class="actions no-print">
+    <a class="button" href="{% url 'ordem' pk=ordem.id %}">Voltar à ordem</a>
+    <button type="button" class="button button--primary" data-print hidden>Imprimir</button>
+  </div>
+  <header class="document-heading"><p>MecTech</p><h1>{{ titulo }}</h1><p>Ordem #{{ ordem.id }}</p></header>
+  {% include 'partials/dados_ordem.html' %}
+  {% include 'partials/itens_ordem.html' with categoria="Serviços" itens=itens_servico remover="remover-servico" permitir_remocao=False %}
+{% include 'partials/itens_ordem.html' with categoria="Peças" itens=itens_peca remover="remover-peca" permitir_remocao=False %}
+{% include 'partials/totais_ordem.html' %}
+</main>
+{% endblock %}
