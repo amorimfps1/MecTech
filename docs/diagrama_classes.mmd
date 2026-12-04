@@ -1,0 +1,11 @@
+﻿classDiagram
+Pessoa <|-- Cliente
+Pessoa <|-- Funcionario
+Cliente "1" -- "*" Veiculo
+Veiculo "1" -- "*" OrdemServico
+Funcionario "0..1" -- "*" OrdemServico
+OrdemServico "1" *-- "*" ItemServico
+OrdemServico "1" *-- "*" ItemPeca
+OrdemServico "1" -- "*" Pagamento
+PoliticaDesconto <|-- PoliticaDescontoFixo
+PoliticaDesconto <|-- PoliticaDescontoPercentual
