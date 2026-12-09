@@ -8,7 +8,11 @@ SECRET_KEY = (
     if DEBUG
     else os.environ["DJANGO_SECRET_KEY"]
 )
-ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,[::1]").split(",")
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    ".onrender.com",  # Libera qualquer subdomínio do Render
+]
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
