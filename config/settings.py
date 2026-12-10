@@ -105,10 +105,19 @@ if not DEBUG:
 
 if DEBUG:
     CSRF_TRUSTED_ORIGINS = [
+        "https://mectech-amorimdev.netlify.app",
+        "https://mectech1.onrender.com",
         "http://localhost:5173",
         "http://127.0.0.1:5173",
     ]
+    
     CORS_ALLOWED_ORIGINS = [
+        "https://mectech-amorimdev.netlify.app",
         "http://localhost:5173",
         "http://127.0.0.1:5173",
     ]
+    CORS_ALLOW_CREDENTIALS = True
+    
+    if not DEBUG:
+        SESSION_COOKIE_SAMESITE = "None"
+        CSRF_COOKIE_SAMESITE = "None"
