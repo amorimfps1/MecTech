@@ -1,10 +1,11 @@
 from django.contrib import admin
 from django.contrib.auth import views as auth
-from django.urls import path
+from django.urls import include, path
 
 from apps.operacao import views
 
 urlpatterns = [
+    path("api/", include("apps.operacao.api_urls")),
     path("configuracoes/", admin.site.urls),
     path("entrar/", auth.LoginView.as_view(redirect_authenticated_user=True), name="login"),
     path("sair/", auth.LogoutView.as_view(), name="logout"),

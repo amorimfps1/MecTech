@@ -1,0 +1,16 @@
+[[redirects]]
+  from = "/api/*"
+  to = "https://mectech1.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/configuracoes/*"
+  to = "https://mectech1.onrender.com/configuracoes/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
