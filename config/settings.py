@@ -77,15 +77,25 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "dashboard"
 LOGOUT_REDIRECT_URL = "login"
-SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = SECURE_SSL_REDIRECT = not DEBUG
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
+SECURE_SSL_REDIRECT = not DEBUG
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_HSTS_SECONDS = 0 if DEBUG else 31536000
 X_FRAME_OPTIONS = "DENY"
+
+# Permite que o frontend React leia o cookie csrftoken para enviar no header X-CSRFToken
+CSRF_COOKIE_HTTPONLY = False
+
+if not DEBUG:
+    SESSION_COOKIE_SAMESITE = "None"
+    CSRF_COOKIE_SAMESITE = "None"
+
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
         "DJANGO_CSRF_TRUSTED_ORIGINS",
-        "https://mectech-amorimdev.netlify.app",
+        "https://mectech-amorimdev.netlify.app,https://mectech1.onrender.com",
     ).split(",")
     if origin.strip()
 ]
@@ -98,26 +108,15 @@ CORS_ALLOWED_ORIGINS = [
     ).split(",")
     if origin.strip()
 ]
-CORS_ALLOW_CREDENTIALS = True
-if not DEBUG:
-    SESSION_COOKIE_SAMESITE = "None"
-    CSRF_COOKIE_SAMESITE = "None"
 
 if DEBUG:
-    CSRF_TRUSTED_ORIGINS = [
-        "https://mectech-amorimdev.netlify.app",
-        "https://mectech1.onrender.com",
+    CSRF_TRUSTED_ORIGINS += [
         "http://localhost:5173",
         "http://127.0.0.1:5173",
     ]
-    
-    CORS_ALLOWED_ORIGINS = [
-        "https://mectech-amorimdev.netlify.app",
+    CORS_ALLOWED_ORIGINS += [
         "http://localhost:5173",
         "http://127.0.0.1:5173",
     ]
-    CORS_ALLOW_CREDENTIALS = True
-    
-    if not DEBUG:
-        SESSION_COOKIE_SAMESITE = "None"
-        CSRF_COOKIE_SAMESITE = "None"
+
+CORS_ALLOW_CREDENTIALS = True
