@@ -251,6 +251,7 @@ def me(request):
 
 
 @require_POST
+@csrf_exempt
 def api_login(request):
     body = _json_body(request)
     username = (body.get("username") or "").strip()
