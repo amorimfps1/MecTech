@@ -54,7 +54,7 @@ No diagrama, mostrar a herança de `Pessoa` e `ItemOrdem`, a associação do ve�
 
 Mostrar no segundo trecho que retornar ao diagnóstico limpa a aprovação. Ao editar o orçamento, `revisar_orcamento()` incrementa `versao`. Para a discussão de estoque, localizar `WorkshopTests.test_execucao_reverte_todo_estoque_se_a_segunda_peca_faltar` e ler o cenário de falha. [Guia de POO](poo.md) · [Teste de operação](../apps/operacao/tests.py)
 
-## Perguntas possíveis da professora
+## Perguntas possíveis do professor
 
 **Por que Django com arquitetura monolítica?** O fluxo usa entidades relacionadas e pode ser executado em uma aplicação com um banco. A divisão entre models, views, templates e services facilita explicar onde cada responsabilidade fica.
 
